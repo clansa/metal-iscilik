@@ -40,7 +40,7 @@ p{color:var(--mute)}
 /* showcase */
 .mat{min-height:110svh;display:flex;align-items:center}
 .mat.r{justify-content:flex-end}
-.mat .txt{max-width:29rem}
+.mat .txt{max-width:min(29rem,44vw)}
 .mat .nm{font-size:.85rem;font-weight:500;color:var(--cu);margin-bottom:1rem}
 .mat ul{list-style:none;margin-top:1.8rem;border-top:1px solid var(--line)}
 .mat li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
@@ -48,6 +48,13 @@ p{color:var(--mute)}
 .mat p{margin-top:1.4rem;font-size:1.05rem}
 .mat a{display:inline-block;margin-top:1.6rem;color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink);text-decoration:none}
 .mat a:hover{color:var(--cu);border-color:var(--cu)}
+
+/* scroll animasyonlu sabit vitrin görselleri (arka plansız harmanlama) */
+.stage-item{position:fixed;top:50%;left:50%;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:0;visibility:hidden;will-change:transform,opacity;display:flex;align-items:center;justify-content:center}
+.stage-item img{display:block;width:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.stage-bust img{height:min(74svh,640px);max-width:40vw;filter:contrast(1.42) brightness(1.03) saturate(.82)}
+.stage-guitar img{height:min(82svh,730px);max-width:40vw;filter:contrast(1.08) brightness(1.03)}
+
 .hud{position:fixed;left:clamp(1.2rem,4vw,3rem);bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));z-index:10;display:flex;align-items:center;gap:.8rem;font-size:.8rem;font-weight:500;opacity:0;transition:.4s}
 .hud.on{opacity:1}
 .dot{width:1.1rem;height:1.1rem;border-radius:50%;background:var(--sw,#999);box-shadow:inset -3px -3px 6px #0005,inset 2px 2px 4px #fff8;transition:background .6s}
@@ -79,13 +86,30 @@ details p{margin-top:.8rem;max-width:40rem}
 .foot{margin-top:4rem;color:#7d8184;font-size:.82rem}
 .rv{opacity:0;transform:translateY(30px);filter:blur(6px);transition:1s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none;filter:none}
-@media(max-width:820px){nav .logo{height:4.5rem}.about,.order,.faq{grid-template-columns:1fr}.vals{grid-template-columns:1fr}.nums,.pg{grid-template-columns:1fr 1fr}.hint{display:none}.mat{align-items:flex-end;padding-bottom:4rem}.mat.r{justify-content:flex-start}.mat .txt{background:#e3e4e2e6;padding:1rem;margin:0 -1rem;border-radius:14px}}}
+@media(max-width:820px){
+  nav .logo{height:4.5rem}
+  .about,.order,.faq{grid-template-columns:1fr}
+  .vals{grid-template-columns:1fr}
+  .nums,.pg{grid-template-columns:1fr 1fr}
+  .hint{display:none}
+  .mat{min-height:105svh;align-items:flex-end;padding-bottom:3.5rem}
+  .mat.r{justify-content:flex-start}
+  .mat .txt{max-width:100%;background:#e3e4e2e6;padding:1rem;margin:0 -1rem;border-radius:14px}
+  .stage-item{top:31%}
+  .stage-bust img{height:min(41svh,330px);max-width:74vw}
+  .stage-guitar img{height:min(44svh,360px);max-width:76vw}
+}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}}
 </style>
 </head>
 <body>
 <div class="pbar" id="pbar"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- Scroll ile kayan vitrin görselleri -->
+<div class="stage-item stage-bust" id="stage-bust" aria-hidden="true"><img src="metal_bust.jpg" alt=""></div>
+<div class="stage-item stage-guitar" id="stage-guitar" aria-hidden="true"><img src="metal_gitar.png" alt=""></div>
+
 <nav><img src="mg_logo.webp" alt="Kor Atölye" class="logo"><a href="#shop">Koleksiyon</a></nav>
 <div class="hud" id="hud"><span class="dot" id="dot"></span><span id="matn">Dişli Lamba</span></div>
 
@@ -107,8 +131,8 @@ details p{margin-top:.8rem;max-width:40rem}
 
 <div id="mats">
   <section class="mat pad r" data-m="Dişli Lamba|#2b2d30"><div class="txt rv"><div class="nm">Siyah çelik · Dişli & zincir</div><h2>Dişli<br>Lamba</h2><p>Geri dönüştürülmüş dişli çark, zincir kemer ve masif çelik milin elde kaynaklanmasıyla oluşur. Yatay metal disk altından sarkan sıcak Edison ampulüyle masada güçlü bir karakter yaratır.</p><ul><li>Yükseklik<span>44 cm</span></li><li>Malzeme<span>Siyah statik boyalı çelik</span></li><li>Ampul<span>E27 Rustik Edison</span></li></ul><a href="https://www.shopier.com/MGARTOFMETALS" target="_blank" rel="noopener">Shopier'da gör ↗</a></div></section>
-  <section class="mat pad" data-m="Zincir Lamba|#1e2022"><div class="txt rv"><div class="nm">Kaynaklı çelik zincir · Denge</div><h2>Zincir<br>Lamba</h2><p>Tek tek kaynaklanarak dondurulmuş çelik zincir halkaları, yerçekimine meydan okuyan bir formda havada asılı durur. Minimal ve çarpıcı bir gece aydınlatması.</p><ul><li>Yükseklik<span>38 cm</span></li><li>Malzeme<span>Kaynaklı çelik zincir</span></li><li>Ampul<span>E14 Mum LED</span></li></ul><a href="https://www.shopier.com/MGARTOFMETALS" target="_blank" rel="noopener">Shopier'da gör ↗</a></div></section>
-  <section class="mat pad r" data-m="Metal Gitar|#aeb4b8"><div class="txt rv"><div class="nm">Çelik zincir · Dişli & anahtar</div><h2>Metal<br>Gitar</h2><p>Motosiklet zinciri, delikli sac plaka, dişliler ve el aletlerinin kaynakla buluştuğu tam boy dekoratif metal elektro gitar heykeli. Müzik ve metal tutkunları için tek parça.</p><ul><li>Uzunluk<span>92 cm</span></li><li>Malzeme<span>Ham çelik, zincir, rulman</span></li><li>Tasarım<span>Tamamen el kaynağı</span></li></ul><a href="https://www.shopier.com/MGARTOFMETALS" target="_blank" rel="noopener">Shopier'da gör ↗</a></div></section>
+  <section class="mat pad" data-m="Metal Büst|#8b9196"><div class="txt rv"><div class="nm">Kaynaklı çelik pul · Heykel</div><h2>Metal<br>Büst</h2><p>Yüzlerce çelik pulun tek tek elde kaynaklanarak form kazandığı, bükümlü bel detayına ve tornalanmış metal kaideye sahip dekoratif büstdür. Işığı her açıdan farklı kırarak mekânda heykelsi bir odak noktası oluşturur.</p><ul><li>Yükseklik<span>42 cm</span></li><li>Malzeme<span>Kaynaklı çelik pul & kaide</span></li><li>İşçilik<span>Tek tek elde kaynaklı</span></li></ul><a href="https://www.shopier.com/MGARTOFMETALS" target="_blank" rel="noopener">Shopier'da gör ↗</a></div></section>
+  <section class="mat pad r" data-m="Metal Gitar|#6e7377"><div class="txt rv"><div class="nm">Çelik zincir · Dişli & anahtar</div><h2>Metal<br>Gitar</h2><p>Motosiklet zinciri, delikli sac plaka, dişliler ve el aletlerinin kaynakla buluştuğu tam boy dekoratif metal elektro gitar heykeli. Müzik ve metal tutkunları için tek parça.</p><ul><li>Uzunluk<span>92 cm</span></li><li>Malzeme<span>Ham çelik, zincir, rulman</span></li><li>Tasarım<span>Tamamen el kaynağı</span></li></ul><a href="https://www.shopier.com/MGARTOFMETALS" target="_blank" rel="noopener">Shopier'da gör ↗</a></div></section>
 </div>
 
 <section class="proc pad">
@@ -162,15 +186,17 @@ details p{margin-top:.8rem;max-width:40rem}
 (function(){
   function cl(v){return Math.max(0,Math.min(1,v))}
   var $=function(s){return document.querySelector(s)};
+  var reduceMotion=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('on');var b=e.target.querySelector('[data-n]');if(b){var n=+b.dataset.n,s=performance.now();(function f(t){var k=cl((t-s)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)}io.unobserve(e.target)})},{threshold:.25});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
   var dot=$('#dot'),matn=$('#matn'),hud=$('#hud');dot.style.setProperty('--sw','#2b2d30');
+  var matSecs=[].slice.call(document.querySelectorAll('#mats [data-m]'));
   var mio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var m=e.target.dataset.m.split('|');matn.textContent=m[0];dot.style.setProperty('--sw',m[1])}})},{threshold:.5});
-  document.querySelectorAll('[data-m]').forEach(function(s){mio.observe(s)});
+  matSecs.forEach(function(s){mio.observe(s)});
 
   var cv=$('#gl'),r;
   try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){r=null}
-  var objs=[],heroObj=null,heroAnim=[],sc,cam,mx=0,my=0,op=1;
+  var lampObj=null,heroObj=null,heroAnim=[],sc,cam,mx=0,my=0,op=1;
   if(r){
     r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.outputEncoding=THREE.sRGBEncoding;
     sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=7.5;
@@ -195,13 +221,10 @@ details p{margin-top:.8rem;max-width:40rem}
     var mCopper=new THREE.MeshStandardMaterial({color:0xc8643c,metalness:1,roughness:.24,envMapIntensity:1.45,bumpMap:hammer(),bumpScale:2.0});
     var mBrass=new THREE.MeshStandardMaterial({color:0xd9a94a,metalness:1,roughness:.22,envMapIntensity:1.4,bumpMap:hammer(),bumpScale:1.4});
     var mSteel=new THREE.MeshStandardMaterial({color:0xb5bcc0,metalness:1,roughness:.24,envMapIntensity:1.4,bumpMap:brushed(),bumpScale:.7});
-    var mChrome=new THREE.MeshStandardMaterial({color:0xd8dde0,metalness:1,roughness:.16,envMapIntensity:1.5});
     var mGlass=new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xff9a26,emissiveIntensity:.85,roughness:.12,metalness:.05,transparent:true,opacity:.68});
-    var mWhiteBulb=new THREE.MeshStandardMaterial({color:0xfff8e7,emissive:0xffe6b3,emissiveIntensity:1.5,roughness:.25,metalness:0});
     var mEmber=new THREE.MeshStandardMaterial({color:0xff6a1a,emissive:0xff4d00,emissiveIntensity:2.2,roughness:.2,metalness:.1});
     var mFil=new THREE.MeshBasicMaterial({color:0xfff6c4});
 
-    // Tam dişli çark üretici
     function makeGear(rOut,rIn,teeth,depth,mat,holeRatio){
       var s=new THREE.Shape(),step=Math.PI*2/teeth;
       for(var i=0;i<teeth;i++){
@@ -220,7 +243,6 @@ details p{margin-top:.8rem;max-width:40rem}
       return new THREE.Mesh(gm,mat);
     }
 
-    // Yarım dişli kemer üretici
     function makeHalfSprocket(rOut,rIn,rInner,teeth,depth,mat){
       var s=new THREE.Shape();
       var aStart=-.12,aEnd=Math.PI+.12,step=(aEnd-aStart)/teeth;
@@ -247,7 +269,6 @@ details p{margin-top:.8rem;max-width:40rem}
       return new THREE.Mesh(gm,mat);
     }
 
-    // Eğri boyunca kaynaklı zincir halkaları üretici
     function addChain(grp,curve,count,scale,mat){
       var linkGeo=new THREE.TorusGeometry(.095*scale,.028*scale,10,20);
       linkGeo.scale(1.45,.72,1);
@@ -263,21 +284,10 @@ details p{margin-top:.8rem;max-width:40rem}
       }
     }
 
-    // Vitrin grubunu merkeze al ve ölçekle
-    function addObj(grp){
-      var b=new THREE.Box3().setFromObject(grp);
-      var ctr=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3());
-      grp.children.forEach(function(ch){ch.position.sub(ctr)});
-      grp.userData.k=Math.min(3.3/sz.y,3.3/Math.max(sz.x,sz.z));
-      grp.userData.x=0;
-      sc.add(grp);objs.push(grp);
-    }
-
-    // HERO: Kinetik Dövme Metal Kor Küresi (Perçinli Çemberler, Dönen Dişliler & Kor Çekirdek)
+    // HERO: Kinetik Dövme Metal Kor Küresi
     (function(){
       var grp=new THREE.Group();
 
-      // Dış dövme demir halka + perçin cıvataları + kaynaklı zincir şeridi
       var outerGrp=new THREE.Group();
       var outerRing=new THREE.Mesh(new THREE.TorusGeometry(1.62,.085,18,72),mDark);
       outerGrp.add(outerRing);
@@ -298,13 +308,11 @@ details p{margin-top:.8rem;max-width:40rem}
       grp.add(outerGrp);
       heroAnim.push({m:outerGrp,rx:.0018,ry:.0032,rz:.0012});
 
-      // Orta büyük dövme bakır dişli halka
       var midGear=makeGear(1.38,1.22,28,.11,mCopper,.8);
       midGear.rotation.x=.55;
       grp.add(midGear);
       heroAnim.push({m:midGear,rx:-.0025,ry:.004,rz:-.005});
 
-      // İç fırçalı çelik jiroskop halkası + pirinç pimleri
       var innerGrp=new THREE.Group();
       innerGrp.add(new THREE.Mesh(new THREE.TorusGeometry(.96,.065,16,56),mSteel));
       innerGrp.add(new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.92,12),mBrass));
@@ -315,12 +323,10 @@ details p{margin-top:.8rem;max-width:40rem}
       grp.add(innerGrp);
       heroAnim.push({m:innerGrp,rx:.0045,ry:-.003,rz:.002});
 
-      // Dövme bükümlü çelik kafes (TorusKnot)
       var forgedCage=new THREE.Mesh(new THREE.TorusKnotGeometry(.56,.075,110,16,2,3),mDark);
       grp.add(forgedCage);
       heroAnim.push({m:forgedCage,rx:-.003,ry:-.0055,rz:.003});
 
-      // Merkezdeki sıcak "Kor" çekirdeği ve ışığı
       var core=new THREE.Mesh(new THREE.IcosahedronGeometry(.3,1),mEmber);
       grp.add(core);
       heroAnim.push({m:core,rx:.008,ry:.01,rz:0});
@@ -332,7 +338,7 @@ details p{margin-top:.8rem;max-width:40rem}
       sc.add(heroObj);
     })();
 
-    // 1. Dişli Lamba
+    // 1. Dişli Lamba (3D)
     (function(){
       var grp=new THREE.Group();
       var base1=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.12,.12,48),mDark);base1.position.set(-.35,-1.85,0);grp.add(base1);
@@ -372,139 +378,122 @@ details p{margin-top:.8rem;max-width:40rem}
       var bulb=new THREE.Mesh(new THREE.LatheGeometry(bulbPts,36),mGlass);bulb.position.set(discX,discY-.5,0);grp.add(bulb);
       var fil=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.5,10),mFil);fil.position.set(discX,discY-.86,0);grp.add(fil);
       var glow=new THREE.PointLight(0xffb44c,2.2,4.5);glow.position.set(discX,discY-.86,0);grp.add(glow);
-      addObj(grp);
+
+      var b=new THREE.Box3().setFromObject(grp);
+      var ctr=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3());
+      grp.children.forEach(function(ch){ch.position.sub(ctr)});
+      grp.userData.k=Math.min(3.3/sz.y,3.3/Math.max(sz.x,sz.z));
+      grp.userData.x=0;
+      grp.userData.init=false;
+      sc.add(grp);
+      lampObj=grp;
     })();
 
-    // 2. Zincir Lamba
-    (function(){
-      var grp=new THREE.Group();
-      var basePts=[];
-      for(var i=0;i<=24;i++){
-        var a=i/24*Math.PI*2;
-        basePts.push(new THREE.Vector3(Math.cos(a)*.85,-1.45,Math.sin(a)*.85));
-      }
-      addChain(grp,new THREE.CatmullRomCurve3(basePts),26,1.05,mDark);
-      var stemCurve=new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-.85,-1.45,0),new THREE.Vector3(-.92,-.85,0),new THREE.Vector3(-.68,-.15,0),
-        new THREE.Vector3(-.42,.65,0),new THREE.Vector3(-.05,1.42,0),new THREE.Vector3(.22,1.52,0),new THREE.Vector3(.26,1.05,0)
-      ]);
-      addChain(grp,stemCurve,22,1.05,mDark);
-      var sock=new THREE.Mesh(new THREE.CylinderGeometry(.11,.15,.46,24),mDark);sock.position.set(.26,.65,0);grp.add(sock);
-      var candlePts=[new THREE.Vector2(0,-.62),new THREE.Vector2(.07,-.5),new THREE.Vector2(.17,-.28),new THREE.Vector2(.18,-.1),new THREE.Vector2(.12,0)];
-      var bulb=new THREE.Mesh(new THREE.LatheGeometry(candlePts,28),mWhiteBulb);bulb.position.set(.26,.42,0);grp.add(bulb);
-      var glow=new THREE.PointLight(0xffe0a3,2.0,4.2);glow.position.set(.26,.15,0);grp.add(glow);
-      addObj(grp);
-    })();
-
-    // 3. Metal Gitar
-    (function(){
-      var grp=new THREE.Group();
-      var bodyCurve=new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-.16,.38,0),new THREE.Vector3(-.46,.52,0),new THREE.Vector3(-.56,.22,0),
-        new THREE.Vector3(-.44,-.08,0),new THREE.Vector3(-.72,-.58,0),new THREE.Vector3(-.55,-1.18,0),
-        new THREE.Vector3(0,-1.35,0),new THREE.Vector3(.58,-1.15,0),new THREE.Vector3(.72,-.55,0),
-        new THREE.Vector3(.42,-.05,0),new THREE.Vector3(.52,.28,0),new THREE.Vector3(.38,.45,0),new THREE.Vector3(.16,.32,0)
-      ]);
-      addChain(grp,bodyCurve,42,.78,mSteel);
-      var pg=new THREE.Shape();
-      pg.moveTo(-.14,.32);pg.quadraticCurveTo(.18,.38,.36,.28);
-      pg.quadraticCurveTo(.44,-.02,.46,-.32);pg.quadraticCurveTo(.12,-.42,-.18,-.38);
-      pg.quadraticCurveTo(-.38,-.15,-.14,.32);
-      for(var hx=-.15;hx<=.32;hx+=.12){
-        for(var hy=-.26;hy<=.22;hy+=.12){
-          if(Math.hypot(hx-.1,hy)<.28){
-            var h=new THREE.Path();h.absarc(hx,hy,.024,0,Math.PI*2,true);pg.holes.push(h);
-          }
-        }
-      }
-      var pgGeo=new THREE.ExtrudeGeometry(pg,{depth:.035,bevelEnabled:true,bevelThickness:.008,bevelSize:.006,bevelSegments:1});
-      pgGeo.center();
-      var pgMesh=new THREE.Mesh(pgGeo,mSteel);pgMesh.position.set(.08,-.04,0);grp.add(pgMesh);
-      var wrench=new THREE.Mesh(new THREE.BoxGeometry(.09,.68,.035),mChrome);wrench.position.set(.06,-.82,.02);wrench.rotation.z=-.48;grp.add(wrench);
-      var wHead1=new THREE.Mesh(new THREE.TorusGeometry(.085,.028,8,16,Math.PI*1.5),mChrome);wHead1.position.set(.23,-.52,.02);wHead1.rotation.z=.3;grp.add(wHead1);
-      var wHead2=new THREE.Mesh(new THREE.TorusGeometry(.075,.026,8,16),mChrome);wHead2.position.set(-.11,-1.12,.02);grp.add(wHead2);
-      var gSmall1=makeGear(.14,.1,10,.05,mDark);gSmall1.position.set(-.34,.02,0);grp.add(gSmall1);
-      var gSmall2=makeGear(.11,.08,8,.05,mSteel);gSmall2.position.set(-.22,.16,0);grp.add(gSmall2);
-      var bridge=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.08),mDark);bridge.position.set(0,-.72,.04);grp.add(bridge);
-      var pickup=new THREE.Mesh(new THREE.BoxGeometry(.36,.1,.06),mDark);pickup.position.set(0,-.38,.05);grp.add(pickup);
-      addChain(grp,new THREE.CatmullRomCurve3([new THREE.Vector3(-.13,.35,0),new THREE.Vector3(-.11,2.05,0)]),18,.62,mSteel);
-      addChain(grp,new THREE.CatmullRomCurve3([new THREE.Vector3(.13,.35,0),new THREE.Vector3(.11,2.05,0)]),18,.62,mSteel);
-      for(var f=0;f<14;f++){
-        var fy=.44+f*.115;
-        var fret=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.25,8),mChrome);
-        fret.rotation.z=Math.PI/2;fret.position.set(0,fy,0);grp.add(fret);
-      }
-      var hs=new THREE.Shape();
-      hs.moveTo(-.12,2.05);hs.lineTo(.12,2.05);hs.lineTo(.18,2.52);hs.lineTo(-.04,2.62);hs.lineTo(-.16,2.42);hs.closePath();
-      var hsGeo=new THREE.ExtrudeGeometry(hs,{depth:.06,bevelEnabled:true,bevelThickness:.01,bevelSize:.01,bevelSegments:2});
-      var hsMesh=new THREE.Mesh(hsGeo,mDark);hsMesh.position.z=-.03;grp.add(hsMesh);
-      for(var t=0;t<6;t++){
-        var ty=2.14+t*.075;
-        var peg=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,.14,8),mChrome);
-        peg.rotation.z=Math.PI/2;peg.position.set(.18,ty,0);grp.add(peg);
-        var knob=new THREE.Mesh(new THREE.CylinderGeometry(.032,.032,.025,12),mChrome);
-        knob.position.set(.25,ty,0);grp.add(knob);
-      }
-      for(var st=0;st<6;st++){
-        var sx=-.085+st*.034;
-        var str=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,2.95,6),mChrome);
-        str.position.set(sx,.75,.055);grp.add(str);
-      }
-      grp.rotation.z=-.18;
-      addObj(grp);
-    })();
-
-    addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
     var size=function(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
   }else cv.style.display='none';
 
-  var hero=$('#hero'),mats=$('#mats'),pbar=$('#pbar'),mq=$('#mq'),SIDE=[-1,1,-1];
+  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+
+  // Scroll ile kayan 2D vitrin ürünleri (1: Metal Büst, 2: Metal Gitar)
+  var stageItems=[
+    {el:$('#stage-bust'),secIdx:1,side:1,baseRz:0,scrollRz:6,x:0,y:0,s:1,op:0,init:false},
+    {el:$('#stage-guitar'),secIdx:2,side:-1,baseRz:-7,scrollRz:11,x:0,y:0,s:1,op:0,init:false}
+  ];
+
+  var hero=$('#hero'),mats=$('#mats'),pbar=$('#pbar'),mq=$('#mq');
   function loop(){
-    var H=innerHeight,y=scrollY,max=document.body.scrollHeight-H;
+    var W=innerWidth,H=innerHeight,y=scrollY,max=document.body.scrollHeight-H;
+    var narrow=W<820,now=performance.now();
     pbar.style.transform='scaleX('+(max>0?y/max:0)+')';
     mq.style.transform='translateX('+(-y*.25%(mq.scrollWidth/2))+'px)';
+
     var hr=hero.getBoundingClientRect(),mr=mats.getBoundingClientRect();
     var inHero=hr.bottom>H*.05;
     var inMats=mr.top<H*.95&&mr.bottom>H*.05;
     var vis=inHero||inMats;
     hud.classList.toggle('on',mr.top<H*.5&&mr.bottom>H*.5);
+
+    // 3D sahne (Hero + 1. ürün Dişli Lamba)
     if(r){
       op+=((vis?1:0)-op)*.1;cv.style.opacity=op.toFixed(3);
-      var narrow=innerWidth<820,now=performance.now();
 
-      // Hero kinetik heykel animasyonu
       if(heroObj){
         heroObj.visible=op>.01&&inHero&&!inMats;
         if(heroObj.visible){
           var hs=heroObj.userData.k*(narrow?.65:1.0);
           heroObj.scale.setScalar(hs);
-          heroObj.position.set(narrow?0:1.65,(narrow?.95:.15)+Math.sin(now/1600)*.08,0);
+          heroObj.position.set(narrow?0:1.65,(narrow?.95:.15)+(reduceMotion?0:Math.sin(now/1600)*.08),0);
           heroObj.rotation.y=mx*1.1+y/H*.6;
           heroObj.rotation.x=.15+my*.45;
-          heroAnim.forEach(function(a){
-            a.m.rotation.x+=a.rx;
-            a.m.rotation.y+=a.ry;
-            a.m.rotation.z+=a.rz;
-          });
+          if(!reduceMotion){
+            heroAnim.forEach(function(a){
+              a.m.rotation.x+=a.rx;
+              a.m.rotation.y+=a.ry;
+              a.m.rotation.z+=a.rz;
+            });
+          }
         }
       }
 
-      // Vitrin ürünleri animasyonu (3 ürün)
-      var mp=cl(-mr.top/(mr.height-H)),t=mp*(objs.length-1);
-      objs.forEach(function(o,n){
-        var d=n-t,ad=Math.abs(d),tx=SIDE[n]*(narrow?0:1.9)+d*(narrow?4.5:7);
-        o.userData.x+=(tx-o.userData.x)*.1;
-        var s=o.userData.k*(narrow?.62:.95)*(1-.2*Math.min(1,ad));
-        o.scale.setScalar(s);
-        o.visible=op>.01&&inMats&&Math.abs(o.userData.x)<9;
-        o.position.set(o.userData.x,(narrow?1.3:0)+Math.sin(now/1700+n)*.06-ad*.15,0);
-        o.rotation.y=t*1.7+n*1.2+mx*.9+y/H*.15;
-        o.rotation.x=.12+my*.2;
-        o.rotation.z=0;
-      });
+      if(lampObj&&matSecs[0]){
+        var lr=matSecs[0].getBoundingClientRect();
+        var d0=(lr.top+lr.height*.5-H*.5)/H;
+        var ad0=Math.abs(d0);
+        var tx0=(narrow?0:-1.9)+d0*(narrow?5.2:8.2);
+        if(!lampObj.userData.init){lampObj.userData.x=tx0;lampObj.userData.init=true}
+        else lampObj.userData.x+=(tx0-lampObj.userData.x)*.1;
+        var s0=lampObj.userData.k*(narrow?.62:.95)*(1-.18*Math.min(1,ad0));
+        lampObj.scale.setScalar(s0);
+        lampObj.visible=op>.01&&inMats&&Math.abs(lampObj.userData.x)<11;
+        lampObj.position.set(lampObj.userData.x,(narrow?1.3:0)+(reduceMotion?0:Math.sin(now/1700)*.06)-ad0*.15,0);
+        lampObj.rotation.y=-d0*1.4+mx*.9+y/H*.15;
+        lampObj.rotation.x=.12+my*.2;
+        lampObj.rotation.z=0;
+      }
+
       if(op>.01)r.render(sc,cam);
     }
-    requestAnimationFrame(loop)}
+
+    // 2D görsel ürünleri (Metal Büst & Metal Gitar) scroll animasyonu
+    stageItems.forEach(function(item,idx){
+      var sec=matSecs[item.secIdx];
+      if(!sec||!item.el)return;
+      var sr=sec.getBoundingClientRect();
+      var d=(sr.top+sr.height*.5-H*.5)/H;
+      var ad=Math.abs(d);
+
+      var baseX=narrow?0:item.side*Math.min(W*.23,350);
+      var slideX=d*(narrow?W*.95:Math.min(W*.68,860));
+      var tx=baseX+slideX;
+      var bob=reduceMotion?0:Math.sin(now/1700+idx+1)*7;
+      var ty=d*(narrow?24:46)+bob;
+      var ts=1-.16*Math.min(1,ad);
+      var topOp=inMats?cl(1-Math.max(0,ad-.28)/.58):0;
+
+      if(!item.init||reduceMotion){
+        item.x=tx;item.y=ty;item.s=ts;item.op=topOp;item.init=true;
+      }else{
+        item.x+=(tx-item.x)*.1;
+        item.y+=(ty-item.y)*.1;
+        item.s+=(ts-item.s)*.1;
+        item.op+=(topOp-item.op)*.12;
+      }
+
+      if(item.op<.005){
+        item.el.style.visibility='hidden';
+        item.el.style.opacity='0';
+      }else{
+        var ry=narrow?0:mx*16-d*12;
+        var rx=narrow?0:-my*9;
+        var rz=item.baseRz+(reduceMotion?0:d*item.scrollRz);
+        item.el.style.visibility='visible';
+        item.el.style.opacity=item.op.toFixed(3);
+        item.el.style.transform='translate(-50%,-50%) translate3d('+item.x.toFixed(1)+'px,'+item.y.toFixed(1)+'px,0) perspective(1100px) rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+item.s.toFixed(3)+')';
+      }
+    });
+
+    requestAnimationFrame(loop);
+  }
   loop();
 })();
 </script>
