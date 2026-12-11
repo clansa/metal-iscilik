@@ -6,12 +6,12 @@
 <title>Kor Atölye — El Yapımı Metal İşçiliği</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e3e4e2;--ink:#16181a;--mute:#666a6d;--cu:#c2603a;--line:#16181a22;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#121416;--ink:#eceeed;--mute:#989d9f;--cu:#c2603a;--line:#eceeed22;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;overflow-x:clip}
 *,*::before,*::after{box-sizing:inherit;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
 :focus-visible{outline:2px solid var(--cu);outline-offset:4px}
-nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;width:100%;max-width:100vw;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,5vw,4rem);z-index:20;background:linear-gradient(to bottom,rgba(227,228,226,.92) 60%,rgba(227,228,226,0))}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;width:100%;max-width:100vw;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,5vw,4rem);z-index:20;background:linear-gradient(to bottom,rgba(18,20,22,.92) 60%,rgba(18,20,22,0))}
 nav .logo{height:4.6rem;width:auto;display:block;object-fit:contain}
 nav a{font-size:.85rem;font-weight:500;text-decoration:none;color:var(--ink);border:1px solid var(--ink);border-radius:99px;padding:.55rem 1.25rem;transition:.3s;background:var(--bg);white-space:nowrap}
 nav a:hover{background:var(--ink);color:var(--bg)}
@@ -34,7 +34,7 @@ p{color:var(--mute)}
 .hbtn:hover{background:var(--cu);color:#fff}
 .hmeta{font-size:.82rem;color:var(--mute);letter-spacing:.01em}
 .hero-media{display:flex;flex-direction:column;align-items:flex-end;width:100%}
-.hero-frame{width:100%;max-width:520px;aspect-ratio:4/5;max-height:76svh;border-radius:4px;overflow:hidden;background:#d5d6d4;border:1px solid #16181a18;box-shadow:0 28px 60px -28px rgba(22,24,26,.28)}
+.hero-frame{width:100%;max-width:520px;aspect-ratio:4/5;max-height:76svh;border-radius:4px;overflow:hidden;background:#1c1f22;border:1px solid #eceeed18;box-shadow:0 28px 60px -28px rgba(0,0,0,.65)}
 .hero-frame video,.hero-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-cap{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--mute)}
 .hero-cap b{color:var(--ink);font-weight:500}
@@ -45,7 +45,7 @@ p{color:var(--mute)}
 .about .col p{font-size:1.1rem;margin-bottom:1.2rem}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.5rem}
 .vals h3{font-size:1.1rem}.vals p{font-size:.9rem;margin-top:.4rem}
-.mq{background:var(--ink);color:var(--bg);overflow:hidden;padding:1.6rem 0;white-space:nowrap}
+.mq{background:#181b1e;color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:1.6rem 0;white-space:nowrap}
 .mq div{display:inline-block;font-size:clamp(2.2rem,6vw,5rem);font-weight:700;letter-spacing:-.04em;will-change:transform}
 .mq i{font-style:normal;color:var(--cu);margin:0 1.5rem}
 
@@ -61,8 +61,8 @@ p{color:var(--mute)}
 .mat a{display:inline-block;margin-top:1.6rem;color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink);text-decoration:none}
 .mat a:hover{color:var(--cu);border-color:var(--cu)}
 
-/* scroll animasyonlu sabit vitrin görselleri (arka plansız harmanlama) */
-.stage-item{position:fixed;top:50%;left:50%;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:0;visibility:hidden;will-change:transform,opacity;display:flex;align-items:center;justify-content:center}
+/* scroll animasyonlu sabit vitrin görselleri */
+.stage-item{position:fixed;top:50%;left:50%;z-index:1;pointer-events:none;mix-blend-mode:normal;opacity:0;visibility:hidden;will-change:transform,opacity;display:flex;align-items:center;justify-content:center}
 .stage-item img{display:block;width:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .stage-table img{width:min(44vw,610px);max-height:74svh;height:auto;filter:contrast(1.06) brightness(1.03)}
 .stage-bust img{height:min(74svh,640px);max-width:40vw;filter:contrast(1.42) brightness(1.03) saturate(.82)}
@@ -74,7 +74,7 @@ p{color:var(--mute)}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;border-top:1px solid var(--line)}
 .nums b{display:block;font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-.05em;font-weight:500;line-height:1}
 .nums span{color:var(--mute);font-size:.9rem}
-.proc{background:#d9dad8}
+.proc{background:#181b1e}
 .proc h2{margin-bottom:3rem;max-width:12ch}
 .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
 .pg div{border-top:1px solid var(--ink);padding-top:1rem}
@@ -84,17 +84,17 @@ p{color:var(--mute)}
 .ol li{counter-increment:s;padding:1.4rem 0 1.4rem 3.2rem;border-top:1px solid var(--line);position:relative}
 .ol li::before{content:counter(s);position:absolute;left:0;top:1.3rem;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:.85rem;font-weight:500}
 .ol p{margin-top:.3rem}
-.faq{grid-template-columns:1fr 1.4fr;background:#d9dad8}
+.faq{grid-template-columns:1fr 1.4fr;background:#181b1e}
 details{border-top:1px solid var(--line);padding:1.2rem 0}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:500;font-size:1.15rem;list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"+";transition:transform .3s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin-top:.8rem;max-width:40rem}
-.cta{text-align:center;min-height:90svh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--ink);color:var(--bg)}
+.cta{text-align:center;min-height:90svh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#0b0c0d;color:var(--ink)}
 .cta h2{max-width:11ch}
 .cta p{color:#a5a9ab;margin:1.5rem auto 2.5rem;max-width:34rem}
-.btn{display:inline-flex;gap:.8rem;background:var(--bg);color:var(--ink);padding:1.2rem 2.4rem;border-radius:99px;text-decoration:none;font-weight:500;transition:.3s}
+.btn{display:inline-flex;gap:.8rem;background:var(--ink);color:var(--bg);padding:1.2rem 2.4rem;border-radius:99px;text-decoration:none;font-weight:500;transition:.3s}
 .btn:hover{background:var(--cu);color:#fff;transform:scale(1.04)}
 .foot{margin-top:4rem;color:#7d8184;font-size:.82rem}
 .rv{opacity:0;transform:translateY(30px);filter:blur(6px);transition:1s cubic-bezier(.2,.7,.2,1)}
@@ -112,7 +112,7 @@ details p{margin-top:.8rem;max-width:40rem}
   .nums,.pg{grid-template-columns:1fr 1fr}
   .mat{min-height:105svh;align-items:flex-end;padding-bottom:3.5rem}
   .mat.r{justify-content:flex-start}
-  .mat .txt{max-width:100%;background:#e3e4e2e6;padding:1rem;margin:0 -1rem;border-radius:14px}
+  .mat .txt{max-width:100%;background:#121416e6;padding:1rem;margin:0 -1rem;border-radius:14px}
   .stage-item{top:31%}
   .stage-table img{width:min(84vw,410px);max-height:43svh;height:auto}
   .stage-bust img{height:min(41svh,330px);max-width:74vw}
